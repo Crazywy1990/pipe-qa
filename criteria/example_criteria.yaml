@@ -1,0 +1,30 @@
+# EXAMPLE criteria for pipe-qa.
+# These numbers are placeholders to show the format. They are NOT taken from
+# any agency manual. Before using this on a project, replace every value with
+# the criterion from the governing manual (for example the FDOT Drainage
+# Manual or the local agency's standards) and note the edition in `source`.
+
+source: "Example values only - replace with the governing drainage manual (name and edition)"
+
+# Cover from finished surface to the OUTSIDE top of pipe (inside diameter + wall),
+# checked at the exact low point along the pipe, not just at structures.
+min_cover_ft: 1.5
+
+min_slope_pct: 0.10
+max_slope_pct: 10.0
+
+# Full-flow velocity by Manning's equation (self-cleaning check).
+min_full_flow_velocity_fps: 2.5
+manning_n: 0.012
+
+# Maximum distance between structures, by pipe size (first row that fits).
+max_length_by_diameter:
+  - {max_diam_in: 18, max_length_ft: 300}
+  - {max_diam_in: 36, max_length_ft: 400}
+  - {max_diam_in: 9999, max_length_ft: 500}
+
+# Outlet invert may be this much above the lowest inlet invert before it is flagged.
+invert_tolerance_ft: 0.0
+
+# Allowed difference between a structure's rim and the finished surface.
+rim_surface_tolerance_ft: 0.10

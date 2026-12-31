@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pipe-qa"
+version = "0.3.0"
+description = "Drainage QA, fixes, criteria from engineer documents, quantities and version diffs for LandXML pipe networks, with MCP servers for AI agents"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pyyaml>=6", "openpyxl>=3.1", "pdfplumber>=0.10", "python-docx>=1.0"]
+
+[project.optional-dependencies]
+mcp = ["mcp>=1.2"]
+dev = ["pytest>=8", "mcp>=1.2", "reportlab>=4"]
+
+[project.scripts]
+pipeqa = "pipeqa.cli:main"
+pipeqa-mcp = "pipeqa.mcp_server:main"
+pipeqa-qto-mcp = "pipeqa.qto_server:main"
+pipeqa-standards-mcp = "pipeqa.standards_server:main"
+
+[tool.setuptools]
+packages = ["pipeqa"]

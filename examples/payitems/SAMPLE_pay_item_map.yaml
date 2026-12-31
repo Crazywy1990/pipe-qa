@@ -1,0 +1,28 @@
+# What an agent drafted after reading SAMPLE_pay_items.xlsx with read_pay_items.
+# validate_pay_items checks each item number and unit against the source.
+name: SAMPLE pay-item map
+items:
+- item: 990-018-001
+  description: 'SAMPLE PIPE, ROUND, 18" (OPTIONAL MATERIAL)'
+  unit: LF
+  match: {kind: pipe, shape: CircPipe, diam_in: 18}
+  citation: {document: SAMPLE_pay_items.xlsx, locator: "sheet 'Pay Items', row 4",
+             quote: '990-018-001 | SAMPLE PIPE, ROUND, 18" (OPTIONAL MATERIAL) | LF'}
+- item: 990-024-001
+  description: 'SAMPLE PIPE, ROUND, 24" (OPTIONAL MATERIAL)'
+  unit: LF
+  match: {kind: pipe, shape: CircPipe, diam_in: 24}
+  citation: {document: SAMPLE_pay_items.xlsx, locator: "sheet 'Pay Items', row 5",
+             quote: '990-024-001 | SAMPLE PIPE, ROUND, 24" (OPTIONAL MATERIAL) | LF'}
+- item: 990-030-001
+  description: 'SAMPLE PIPE, ROUND, 30" (OPTIONAL MATERIAL)'
+  unit: LF
+  match: {kind: pipe, shape: CircPipe, diam_in: 30}
+  citation: {document: SAMPLE_pay_items.xlsx, locator: "sheet 'Pay Items', row 6",
+             quote: '990-030-001 | SAMPLE PIPE, ROUND, 30" (OPTIONAL MATERIAL) | LF'}
+- item: 990-400-048
+  description: 'SAMPLE MANHOLE, 48" DIAMETER'
+  unit: EA
+  match: {kind: structure, struct_type: circular structure 48 in}
+  citation: {document: SAMPLE_pay_items.xlsx, locator: "sheet 'Pay Items', row 7",
+             quote: '990-400-048 | SAMPLE MANHOLE, 48" DIAMETER | EA'}

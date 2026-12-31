@@ -1,0 +1,74 @@
+# What an agent drafted after reading SAMPLE_drainage_criteria.docx with read_document.
+# validate_criteria checks every quote and value against the document before anyone approves it.
+name: SAMPLE project criteria (drafted from the Word document)
+rules:
+- id: R1
+  limit: min_cover_ft
+  value: 1.0
+  unit: ft
+  applies_to: {materials: [RCP]}
+  citation:
+    document: SAMPLE_drainage_criteria.docx
+    locator: "section '3.2 Pipe Cover', paragraph 1"
+    quote: "The minimum cover over reinforced concrete pipe (RCP) shall be 1.0 ft"
+- id: R2
+  limit: min_cover_ft
+  value: 3.0
+  unit: ft
+  applies_to: {materials: [HDPE]}
+  citation:
+    document: SAMPLE_drainage_criteria.docx
+    locator: "section '3.2 Pipe Cover', paragraph 2"
+    quote: "High density polyethylene (HDPE) pipe shall have a minimum cover of 3.0 ft."
+- id: R3
+  limit: min_slope_pct
+  value: 0.10
+  unit: "%"
+  citation:
+    document: SAMPLE_drainage_criteria.docx
+    locator: "section '3.3 Slope and Velocity', paragraph 1"
+    quote: "Storm sewers shall be laid at a minimum slope of 0.10 %."
+- id: R4
+  limit: min_full_flow_velocity_fps
+  value: 2.5
+  unit: ft/s
+  citation:
+    document: SAMPLE_drainage_criteria.docx
+    locator: "section '3.3 Slope and Velocity', paragraph 2"
+    quote: "The minimum full-flow velocity shall be 2.5 ft/s."
+- id: R5
+  limit: manning_n
+  value: 0.012
+  unit: ""
+  applies_to: {materials: [RCP, HDPE]}
+  citation:
+    document: SAMPLE_drainage_criteria.docx
+    locator: "section '3.3 Slope and Velocity', paragraph 3"
+    quote: "Use a Manning's n of 0.012 for RCP and for HDPE."
+- id: R6
+  limit: max_length_ft
+  value: 300
+  unit: ft
+  applies_to: {min_diam_in: 15, max_diam_in: 18}
+  citation:
+    document: SAMPLE_drainage_criteria.docx
+    locator: "table 1, row 2"
+    quote: "15 in to 18 in | 300"
+- id: R7
+  limit: max_length_ft
+  value: 400
+  unit: ft
+  applies_to: {min_diam_in: 24, max_diam_in: 36}
+  citation:
+    document: SAMPLE_drainage_criteria.docx
+    locator: "table 1, row 3"
+    quote: "24 in to 36 in | 400"
+- id: R8
+  limit: max_length_ft
+  value: 500
+  unit: ft
+  applies_to: {min_diam_in: 42}
+  citation:
+    document: SAMPLE_drainage_criteria.docx
+    locator: "table 1, row 4"
+    quote: "42 in and larger | 500"
